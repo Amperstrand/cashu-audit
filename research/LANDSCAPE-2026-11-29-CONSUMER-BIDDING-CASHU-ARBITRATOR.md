@@ -229,3 +229,31 @@ instead of hunting.
 Published 2026-11-29 by Amperstrand from the cashu-audit research
 sessions. Landscape analysis and design publication, not legal
 advice. No patent rights asserted.
+
+## ADDENDUM 2026-11-29 (same day) — the gap claim, stated
+axis-precisely
+
+Follow-up verification (Amperstrand research sessions, same day)
+requires sharpening this document's gap statement, because two of
+the systems surveyed above ARE standing demand — in other domains:
+
+- CoW Protocol buy orders are partially-fillable, limit-priced,
+  multi-auction standing demand — in the token domain, backed by
+  on-chain allowance rather than escrowed value, settled through a
+  solver backend.
+- Demand-side bidding in wholesale electricity markets is real and
+  deployed — aggregator-level, MWh-scale.
+
+The precise open combination this publication claims, and stands
+behind: **consumer-initiated + standing (long-lived, addressable)
++ binding (escrowed value at bid time) + reverse (supply answers
+demand), on an open relay fabric.** Buyer-side listings ARE
+arriving non-binding: the nostr community's own tracker has the
+open question — "NIP-99: no convention for 'want-to-buy' listings"
+(nostr-protocol/nips issue #2467, open since 2026-09-16) — and its
+proposed want-ad semantics define the price as "the buyer's budget
+and explicitly NOT a commitment." BOLT-12 invoice_requests are
+buyer-signed but unbacked. Mostro bonds post-take, per-trade. The
+escrowed standing consumer bid on relays remains the open lane;
+any narrower claim than the five axes above is refutable by the
+systems listed here and in the body of this document.
