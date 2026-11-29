@@ -66,6 +66,10 @@ ORDER = ["SANITY", "E1", "E2", "E3", "E4", "E5a", "E5b", "E6", "E7",
          "C7", "C8", "C9"]
 
 
+def sign_msg(secret: str) -> bytes:
+    return sha256(secret.encode())
+
+
 def p2pk(data: str, tags: list) -> str:
     payload = {"nonce": secrets.token_hex(16), "data": data}
     if tags:
@@ -96,6 +100,7 @@ def verdict(status: int) -> str:
 
 
 def run_arm(base: str) -> dict:
+    # message helper: SHA256 of the secret string (schnorr signs the digest)
     res: dict = {"base": base}
     st, body = http("GET", f"{base}/v1/info")
     if st != 200:
@@ -162,8 +167,15 @@ def run_arm(base: str) -> dict:
         d = sign(sk_buy, s)
         return W([d, d])
     cell("E5a", escA, _e5a)
-    # E5b: two DISTINCT sigs from one key (non-deterministic schnorr)
-    cell("E5b", escA, lambda s: W([sign(sk_buy, s), sign(sk_buy, s)]))
+    # E5b: two DISTINCT sigs from one key (aux-rand makes schnorr
+    # non-deterministic — sign(_, None) is deterministic and would silently
+    # duplicate E5a; verified 2026-11-29)
+    def _e5b(s):
+        sa = sk_buy.sign_schnorr(sign_msg(s), secrets.token_bytes(32))
+        sb = sk_buy.sign_schnorr(sign_msg(s), secrets.token_bytes(32))
+        assert sa != sb, "E5b sigs identical — cell would collapse to E5a"
+        return W([sa, sb])
+    cell("E5b", escA, _e5b)
     cell("E6", escA, lambda s: W([sign(sk_buy, s), sign(sk_sup, s),
                                   sign(sk_arb, s)]))
     cell("E7", escA, lambda s: W([sign(sk_out, s)]))
