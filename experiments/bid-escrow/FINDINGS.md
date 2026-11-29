@@ -150,3 +150,158 @@ d6 — re-confirmed verbatim, no drift, no registry change. No
   ns-0.20.3=<url> ns-0.21.0=<url> cdk-0.18.1=<url> cdk-0.18.2=<url> \
   --jsonl out.jsonl        # URLs from research/mint-nut-support.json
 ```
+
+---
+
+# FINDINGS — Spike 2: input-fee economics on locked escrow (§7.1 open question)
+
+*2026-11-29 (same day, second lane). Arms: the 4 standard arms above +
+**cdk-0.18.2-fee** (same recipe, config TOML adds `[info] input_fee_ppk =
+1000` — the knob EXISTS at 0.18.x, documented in v0.18.2
+`example.config.toml`; NO SIMULATED cells, every fee number below is
+enforced by a live mint). Driver: `experiments/bid-escrow/fee_probe.py`
+(records the FIRST swap response verbatim — unlike `try_swap`, which
+silently subtracts fees and retries). Raw JSONL:
+`artifacts/fee-probe-20261129-run{2,3}.jsonl` (two independent full
+passes, identical verdicts, zero drift, zero re-measures). Frozen
+predictions: `fee_pred.md`, committed `105baf2` before the first probe
+run. Predictions matched every cell of run 2 and run 3.*
+
+## Verdict: **MIXED**
+
+- Zero input fees are **NOT required for escrow correctness** — every
+  compensation mode works on every arm (measured, see L3/L4/D1b). The
+  constraint is a **deployment choice**, rational at small amounts.
+- But one corner is **fundamental arithmetic**: a locked token whose
+  amount ≤ the per-input fee is unspendable without external funds (D1),
+  and any `ppk > 0` charges ≥ 1 sat per swap (NUT-02 ceil), i.e. ≥ 1% of
+  a 100-sat escrow — exactly Shopstr's cap.
+
+## Baseline (the measurement the bid-escrow spike never took)
+
+| arm | advertised `input_fee_ppk` (`/v1/keys` ≡ `/v1/keysets`) |
+|---|---|
+| ns-0.20.3 | **100** (nutshell `MintSettings.mint_input_fee_ppk` default) |
+| ns-0.21.0 | **100** |
+| cdk-0.18.1 | 0 |
+| cdk-0.18.2 | 0 |
+| cdk-0.18.2-fee | 1000 (our knob) |
+
+The ns arms charge input fees **by default**: 1 sat per 1–10 inputs.
+bid-escrow's `try_swap` `_fee_retry` silently absorbed this — its
+amount-2 ns cells actually minted 1-sat outputs after retry — so the
+previous spike measured escrow *gating* on fee-paying swaps without ever
+recording that the fee was being paid. A "zero-fee mint" (Shopstr's
+requirement) on nutshell needs explicit operator action
+(`MINT_INPUT_FEE_PPK=0`); cdk mints are zero-fee by default.
+
+## Fee matrix (runs 2+3, identical; ACC/REJ = swap verdict)
+
+| cell | construction | ns-0.20.3 | ns-0.21.0 | cdk-0.18.1 | cdk-0.18.2 | cdk-fee | pred |
+|---|---|---|---|---|---|---|---|
+| B1 | plain 2-sat swap, out=2 (exact) | REJ | REJ | ACC | ACC | REJ | REJ (fee arms) |
+| B2 | plain swap, out=2−fee | ACC (net 1) | ACC (net 1) | ACC | ACC | ACC (net 1) | ACC |
+| L1 | **2-of-3 locked** swap, out=2 (exact) | REJ | REJ | ACC | ACC | REJ | REJ (fee arms) |
+| L2 | locked swap, out=2−fee | ACC (net 1) | ACC (net 1) | ACC | ACC | ACC (net 1) | ACC |
+| L3 | buyer pads lock (search), out=2 | ACC | ACC | ACC | ACC | ACC | ACC |
+| L4 | locked 2 + plain 2 inputs, out=4−fee | ACC | ACC | ACC | ACC | ACC | ACC |
+| D1 | locked **1-sat** token, out=1 | REJ | REJ | ACC | ACC | REJ | REJ (fee arms) |
+| D1b | D1 + claimer's 2-sat input | ACC | ACC | ACC | ACC | ACC | ACC |
+| D2 | locked 100 = [64,32,4], out=100−fee(3) | ACC (net 99) | ACC (net 99) | ACC | ACC | ACC (net 97) | ACC |
+| S1a | Shopstr 100 lock, out=100 (exact) | REJ | REJ | ACC | ACC | REJ | REJ (fee arms) |
+| S1b | Shopstr 100 lock, net claim | ACC (99) | ACC (99) | ACC | ACC | ACC (97) | ACC |
+
+L3 padding solutions found by the probe's `fee_aware_lock` search:
+ns (ppk 100) lock = `[2,1]` (3 sats, 2 inputs, allowance 1); cdk-fee
+(ppk 1000) lock = `[2,2]` (4 sats, 2 inputs, allowance 2); zero-fee
+arms = `[2]`. Shopstr-shape padding on cdk-fee would be `[64,32,4,4]`
+(104 sats, 4 inputs, allowance 4 → claimer nets 100).
+
+## Verbatim error identities (fee-flavored 400s; ns 0.20.3 ≡ 0.21.0)
+
+| cell | Nutshell/0.20.3 & 0.21.0 | cdk-0.18.2-fee |
+|---|---|---|
+| B1/L1 (exact claim, 2-sat) | `{"detail":"inputs (2) - fees (1) vs outputs (2) are not balanced.","code":11000}` | `{"code":11005,"detail":"Inputs: 2, Outputs: 2, expected_fee: 1. Transaction inputs should equal outputs less fee"}` |
+| D1 (1-sat locked) | `{"detail":"inputs (1) - fees (1) vs outputs (1) are not balanced.","code":11000}` | `{"code":11005,"detail":"Inputs: 1, Outputs: 1, expected_fee: 1. Transaction inputs should equal outputs less fee"}` |
+| S1a (100-sat lock) | `{"detail":"inputs (100) - fees (3) vs outputs (100) are not balanced.","code":11000}` (ns fee=1) | `{"code":11005,"detail":"Inputs: 100, Outputs: 100, expected_fee: 3. ..."}` |
+
+- **L1's error is the fee error, not a witness error** — with a valid
+  2-of-3 witness attached, the locked input is fee-accounted exactly
+  like an unlocked one on both families. Fee semantics and NUT-11
+  gating are orthogonal layers that compose cleanly.
+- cdk's identity helpfully states `expected_fee` (and accepts any
+  correctly-fee-balanced swap); ns's states the failed equation. Both
+  implement NUT-02:43 (`sum(inputs) - fees == sum(outputs`) — no
+  divergence found, only wording.
+
+## Answers to the three §7.1 questions
+
+1. **Can the locked token be spent at all when the fee exceeds available
+   outputs?** No — D1: the 1-sat 2-of-3-locked token with fee 1 is
+   refused on every fee arm (identities above), and a "net" claim is
+   unconstructible (output would be 0; amounts are positive powers of
+   two). It is recoverable only by adding the claimer's own inputs
+   (D1b, ACC everywhere) — the token itself can never fund its own fee.
+2. **When it can be spent, who eats the fee?** **The recipient, by
+   default** — the fee comes out of the locked amount itself (L2: lock
+   2, valid 2-of-3 witness, claimer nets 1). No protocol mode spends the
+   locked amount whole. The spender-eats-fee mode (L4: claimer adds
+   unlocked inputs) and the buyer-pads mode (L3: allowance added at lock
+   time from the *advertised* ppk) both work on all 5 arms.
+3. **Does the fee break the escrow contract?** Yes, uncompensated: buyer
+   locks 100 → supplier nets 99 (ns, ppk 100) or 97 (cdk-fee, ppk 1000,
+   3-proof lock at 1 sat/input). All spec-side compensations measured
+   working: buyer fee-allowance padding (needs the decomposition search
+   — proof amounts are powers of two, and more proofs mean more fee),
+   claimer-added fee inputs, and a **fee-aware pre-swap is NOT viable
+   for the locked token** (a coordinator cannot pre-swap a token only
+   the witness holders can spend — that mode drops out; the coordinator
+   can only pre-swap *its own* unlocked float).
+
+## Recommendation for bidbook docs/08 §7.1
+
+- The zero-input-fee allowlist is **not a correctness requirement** —
+  it is an economics choice. If kept, note that on nutshell it demands
+  explicit operator config (`MINT_INPUT_FEE_PPK=0`, default is 100).
+- If fee-charging mints are allowed: (a) buyer pads the lock by
+  `ceil(ppk × k / 1000)` where k = the proof count of the padded lock
+  (requires the decomposition search above — feasible, measured); (b)
+  enforce a floor of `amount ≥ 1 + per-input fee` per locked proof (the
+  D1 dust corner is unsatisfiable otherwise); (c) expect ≥ 1 sat per
+  swap floor at ANY ppk>0 — at the 100-sat cap that is ≥ 1% (3% for the
+  canonical 3-proof lock at 1 sat/input), which is the actual reason
+  Shopstr's cap pairs badly with input fees.
+- **The deciding number:** min fee per swap = `ceil(ppk·k/1000) ≥ 1`
+  sat on any fee-charging mint → ≥ 1% of a 100-sat escrow, before any
+  compensation.
+
+## Process notes (spike discipline)
+
+- fee_pred.md committed (`105baf2`) before the first probe run; the one
+  prior slip named there: the brief's "standard arms charge zero
+  (likely)" was overturned for ns during pre-prediction config research
+  (settings source), before any measurement.
+- **Probe bug (run 1, archived as `…-run1-nestedtag-probebug.jsonl`):**
+  the lock builder emitted `["pubkeys",[pk,pk]]` (nested) instead of
+  bid_escrow's flattened `["pubkeys",pk,pk]` — every locked cell failed
+  with witness/tag errors, and the Shopstr cells silently vanished (a
+  single 100-sat proof is impossible; amounts are powers of two). Fixed
+  (flatten + `[64,32,4]` decomposition), full re-measure. Bonus texture
+  from the bug itself: the same malformed tag draws
+  `"witness data not allowed without a spending condition"` (ns-0.20.3)
+  vs `"malformed NUT-10 secret: invalid tag"` (ns-0.21.0) — both 11000.
+- No new divergences vs census/spec; no registry change. No real
+  Lightning funding (FakeWallet arms only).
+
+## Reproduce
+
+```bash
+# standard arms (host-network, FakeWallet):
+/usr/bin/python3 tools/nut_support.py --host-network --keep-containers
+# fee arm: cdk-mintd 0.18.2, config.toml [info] input_fee_ppk = 1000
+#   (docker run ... cashubtc/mintd:0.18.2 cdk-mintd -w /data, after
+#    `config init --new-mint --file config.toml`)
+/usr/bin/python3 experiments/bid-escrow/fee_probe.py \
+  ns-0.20.3=<url> ns-0.21.0=<url> cdk-0.18.1=<url> cdk-0.18.2=<url> \
+  cdk-0.18.2-fee=<url> --jsonl out.jsonl
+```
