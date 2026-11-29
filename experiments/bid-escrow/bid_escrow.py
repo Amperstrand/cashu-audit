@@ -123,14 +123,24 @@ def run_arm(base: str) -> dict:
     sk_buy, sk_sup, sk_arb, sk_out = (PrivateKey() for _ in range(4))
     pk = lambda sk: sk.public_key.format().hex()
 
-    def cell(name: str, secret: str, wit: str | None, amount: int = 2) -> None:
+    def cell(name: str, secret_fn, wit_fn, amount: int = 2) -> None:
+        """Mint a FRESH secret (fresh nonce => fresh token) per cell.
+
+        Reusing one secret string across cells re-mints the SAME token
+        (C is deterministic in the secret), so every cell after the first
+        hits 'Token Already Spent' — that is a probe bug, not a finding.
+        The witness is built by wit_fn(secret) since the message to sign
+        is the final serialized secret string.
+        """
         if name in res:
             return
-        proofs, err = mint_proofs(base, ks, {amount: [secret]})
+        s = secret_fn()
+        proofs, err = mint_proofs(base, ks, {amount: [s]})
         if err or not proofs:
             res[name] = {"status": -1, "body": f"probe bug: {err}",
                          "verdict": "SKIP", "predict": PRED[name]}
             return
+        wit = wit_fn(s)
         if wit is not None:
             proofs[0]["witness"] = wit
         res[name] = dict(try_swap(base, proofs, amount), predict=PRED[name])
@@ -141,30 +151,36 @@ def run_arm(base: str) -> dict:
 
     # ---------- Leg A: 2-of-3 escrow (no locktime) ----------
     pool = [("n_sigs", "2"), ("pubkeys", [pk(sk_sup), pk(sk_arb)])]
-    sA = p2pk(pk(sk_buy), pool)
-    sg = lambda sk: [sign(sk, sA)]
-    cell("E1", sA, witness(sg(sk_buy) + sg(sk_sup)))
-    cell("E2", sA, witness(sg(sk_buy) + sg(sk_arb)))
-    cell("E3", sA, witness(sg(sk_sup) + sg(sk_arb)))
-    cell("E4", sA, witness(sg(sk_buy)))
-    cell("E5a", sA, witness([sg(sk_buy)[0], sg(sk_buy)[0]]))  # same hex twice
-    cell("E5b", sA, witness(sg(sk_buy) + sg(sk_buy)))  # distinct sigs, 1 key
-    cell("E6", sA, witness(sg(sk_buy) + sg(sk_sup) + sg(sk_arb)))
-    cell("E7", sA, witness(sg(sk_out)))
+    escA = lambda: p2pk(pk(sk_buy), pool)
+    W = witness
+    cell("E1", escA, lambda s: W([sign(sk_buy, s), sign(sk_sup, s)]))
+    cell("E2", escA, lambda s: W([sign(sk_buy, s), sign(sk_arb, s)]))
+    cell("E3", escA, lambda s: W([sign(sk_sup, s), sign(sk_arb, s)]))
+    cell("E4", escA, lambda s: W([sign(sk_buy, s)]))
+    # E5a: identical sig hex twice from one key (baseline scenario shape)
+    def _e5a(s):
+        d = sign(sk_buy, s)
+        return W([d, d])
+    cell("E5a", escA, _e5a)
+    # E5b: two DISTINCT sigs from one key (non-deterministic schnorr)
+    cell("E5b", escA, lambda s: W([sign(sk_buy, s), sign(sk_buy, s)]))
+    cell("E6", escA, lambda s: W([sign(sk_buy, s), sign(sk_sup, s),
+                                  sign(sk_arb, s)]))
+    cell("E7", escA, lambda s: W([sign(sk_out, s)]))
 
     # ---------- Leg B: escrow + locktime + refund=[buyer] ----------
-    sB_f = p2pk(pk(sk_buy), pool + [("locktime", str(t_future)),
-                                    ("refund", [pk(sk_buy)])])
-    sB_p = p2pk(pk(sk_buy), pool + [("locktime", str(t_past)),
-                                    ("refund", [pk(sk_buy)])])
+    escF = lambda: p2pk(pk(sk_buy), pool + [("locktime", str(t_future)),
+                                            ("refund", [pk(sk_buy)])])
+    escP = lambda: p2pk(pk(sk_buy), pool + [("locktime", str(t_past)),
+                                            ("refund", [pk(sk_buy)])])
     # R1: pre-expiry, refund sig only
-    cell("R1", sB_f, witness([sign(sk_buy, sB_f)]))
+    cell("R1", escF, lambda s: W([sign(sk_buy, s)]))
     # R2: post-expiry, buyer refund sig single-key
-    cell("R2", sB_p, witness([sign(sk_buy, sB_p)]))
+    cell("R2", escP, lambda s: W([sign(sk_buy, s)]))
     # R3: post-expiry, 2-of-3 pool sigs (primary pathway persists)
-    cell("R3", sB_p, witness([sign(sk_buy, sB_p), sign(sk_sup, sB_p)]))
+    cell("R3", escP, lambda s: W([sign(sk_buy, s), sign(sk_sup, s)]))
     # R4: post-expiry, 1-of-pool sig (below threshold)
-    cell("R4", sB_p, witness([sign(sk_sup, sB_p)]))
+    cell("R4", escP, lambda s: W([sign(sk_sup, s)]))
 
     # ---------- Leg C: NUT-14 preimage release ----------
     preimage = secrets.token_bytes(32).hex()
@@ -172,18 +188,22 @@ def run_arm(base: str) -> dict:
     h = sha256(bytes.fromhex(preimage)).hex()
     # oracle-settle lock: claim keys supplier+arb, n_sigs=1, preimage required
     settle = [("n_sigs", "1"), ("pubkeys", [pk(sk_sup), pk(sk_arb)])]
-    sC = htlc(h, settle)
-    cell("C1", htlc(h, ""), htlc_wit(preimage, None))
-    cell("C2", htlc(h, ""), htlc_wit(wrong_pre, None))
-    cell("C3", htlc(h, ""), None)
-    cell("C4", sC, htlc_wit(preimage, [sign(sk_sup, sC)]))
-    cell("C5", sC, htlc_wit(None, [sign(sk_sup, sC)]))
-    cell("C6", sC, htlc_wit(preimage, None))
+    H_ = lambda tags: htlc(h, tags)
+    cell("C1", lambda: H_(""), lambda s: htlc_wit(preimage, None))
+    cell("C2", lambda: H_(""), lambda s: htlc_wit(wrong_pre, None))
+    cell("C3", lambda: H_(""), lambda s: None)
+    cell("C4", lambda: H_(settle),
+         lambda s: htlc_wit(preimage, [sign(sk_sup, s)]))
+    cell("C5", lambda: H_(settle),
+         lambda s: htlc_wit(None, [sign(sk_sup, s)]))
+    cell("C6", lambda: H_(settle), lambda s: htlc_wit(preimage, None))
     # HTLC refund fallback (banked d6 cell): locktime past + refund=[buyer]
-    sC7 = htlc(h, [("locktime", str(t_past)), ("refund", [pk(sk_buy)])])
-    cell("C7", sC7, witness([sign(sk_buy, sC7)]))  # natural wallet shape
-    cell("C8", sC7, htlc_wit("", [sign(sk_buy, sC7)]))  # H6 workaround
-    cell("C9", sC, htlc_wit(wrong_pre, [sign(sk_sup, sC)]))
+    refC = lambda: htlc(h, [("locktime", str(t_past)),
+                            ("refund", [pk(sk_buy)])])
+    cell("C7", refC, lambda s: W([sign(sk_buy, s)]))  # natural wallet shape
+    cell("C8", refC, lambda s: htlc_wit("", [sign(sk_buy, s)]))  # H6 shape
+    cell("C9", lambda: H_(settle),
+         lambda s: htlc_wit(wrong_pre, [sign(sk_sup, s)]))
 
     res["SANITY"]["verdict"] = verdict(res["SANITY"]["status"])
     return res
