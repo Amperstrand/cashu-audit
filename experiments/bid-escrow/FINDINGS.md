@@ -305,3 +305,108 @@ arms = `[2]`. Shopstr-shape padding on cdk-fee would be `[64,32,4,4]`
   ns-0.20.3=<url> ns-0.21.0=<url> cdk-0.18.1=<url> cdk-0.18.2=<url> \
   cdk-0.18.2-fee=<url> --jsonl out.jsonl
 ```
+
+---
+
+# FINDINGS — Spike 3: §9.7 HTLC pool-sig refund PRE-expiry (the unmeasured cell)
+
+*2026-11-29 (same day, third lane). Arms: the 4 standard arms (same
+recipe: `tools/nut_support.py --host-network --keep-containers`,
+FakeWallet bolt11/sat). Driver: `experiments/bid-escrow/s97_probe.py`
+(reuses bid_escrow's `htlc`/`htlc_wit`/`sign` helpers and MGV stack).
+Raw JSONL: `artifacts/s97-20261129-run{1,2}.jsonl` — two independent
+full passes, identical verdicts and identical verbatim error
+identities, zero drift, zero re-measures (no prediction mismatch ever
+fired). Frozen predictions: `s97_pred.md`, committed `daa5683` before
+the first probe run. No real-Lightning funding.*
+
+## The §9.7 question
+
+The conference-demo §9.7 cell, never measured before: an HTLC lock
+(`data`=H(preimage), pool `[buyer, runner, arbiter]`, `n_sigs`=1 +
+preimage, `refund`=[buyer], locktime FUTURE) — can BUYER+ARBITER (2
+pool signatures, NO preimage, NO refund key) spend it BEFORE
+locktime? If yes, an arbiter could co-sign refunds pre-expiry and
+§2.3's locktime-margin rule would be an optimization; if no, the
+margin rule is mandatory.
+
+## Verdict: **MARGIN-MANDATORY**
+
+No arm accepts a 2-pool-sig pre-expiry spend. The refund pathway is
+closed until `locktime` passes on every audited release; the dispute
+flow MUST wait out the locktime margin. No arm lets the arbiter
+co-sign a pre-expiry refund.
+
+## Cell matrix (runs 1+2, identical; ACC/REJ = swap verdict)
+
+| cell | construction | ns-0.20.3 | ns-0.21.0 | cdk-0.18.1 | cdk-0.18.2 | pred |
+|---|---|---|---|---|---|---|
+| S97-A | FUTURE lock, `{"signatures":[s_buy,s_arb]}` natural shape | REJ | REJ | REJ | REJ | REJ |
+| S97-B | FUTURE lock, `{"preimage":"","signatures":[s_buy,s_arb]}` (H6 shape) | REJ | REJ | REJ | REJ | REJ |
+| S97-C | control: PAST lock, empty-preimage + buyer refund sig | ACC | ACC | ACC | ACC | ACC |
+| S97-D | control: FUTURE lock, preimage + 1 pool sig (C4 settle) | ACC | ACC | ACC | ACC | ACC |
+
+S97-B was the genuinely unmeasured cell: banked H4 (pre-expiry REJ)
+used the *natural* witness shape (d6 fallthrough on cdk), and banked
+H6 (empty-preimage ACC) was *post*-expiry. Measured here for the first
+time with the C8/H6 shape at FUTURE locktime.
+
+## Error identities (verbatim, both runs)
+
+| cell | Nutshell/0.20.3 | Nutshell/0.21.0 | cdk-mintd/0.18.1/0.18.2 |
+|---|---|---|---|
+| S97-A | `400 {"detail":"no HTLC preimage provided","code":11000}` | same | `400 {"code":50000,"detail":"Secret is not a HTLC secret"}` (d6 fallthrough) |
+| S97-B | `400 {"detail":"no HTLC preimage provided","code":11000}` | same | `400 {"code":50000,"detail":"Preimage must be exactly 32 bytes (64 hex characters)"}` |
+
+## Mechanics (why the cell must fail everywhere)
+
+- **Nutshell (both):** the refund `SpendPath` is only *constructed*
+  when `locktime < now` (conditions.py `_get_spending_requirements`);
+  pre-expiry only the primary path exists, and it demands a matching
+  preimage before pool sigs are counted. Wire: "" and a missing
+  preimage field are the SAME condition ("no HTLC preimage provided")
+  — empty-string normalization, so the H6 workaround shape gains
+  nothing pre-expiry (it only helps post-expiry parsing on cdk).
+- **cdk (0.18.1/0.18.2):** unexpired locktime routes to the
+  preimage-verification branch; the natural no-field witness dies in
+  the d6 P2PKWitness fallthrough, and the empty-string preimage dies
+  on a length check (`Preimage must be exactly 32 bytes…`) before the
+  hash compare. The refund branch requires `now >= locktime`.
+- Both controls hold on all 4 arms: post-expiry the buyer refund
+  works (S97-C — including the combined pool+refund lock on cdk,
+  previously only measured on refund-only locks), and the settle path
+  (preimage + 1 pool sig) is NOT locktime-gated (S97-D).
+
+## Spec consequence
+
+§2.3's locktime-margin rule is a **hard requirement** on the current
+released arm set (ns 0.20.3/0.21.0, cdk 0.18.1/0.18.2): a disputed
+escrow cannot be settled by arbiter co-signature before expiry; the
+72h-margin wait is mandatory. The bidbook dispute flow must plan
+around the locktime, not around an arbiter fast-path. Error-identity
+texture for the registry: cdk's S97-B answer is a *length* check
+(empty preimage ≠ 64 hex chars) rather than a hash mismatch — an
+identity distinct from C2/C9's `Preimage does not match`.
+
+## Process notes (spike discipline)
+
+- s97_pred.md committed (`daa5683`) BEFORE the first probe run; all 8
+  §9.7 verdicts (4 cells × 2 judgment cells A/B + controls) matched.
+- Prediction-honesty note: 3 of the 8 predicted *error strings* were
+  off (I predicted ns-0.20.3 "HTLC requires preimage for main path."
+  and ns-0.21.0 "HTLC preimage does not match." for S97-B from source
+  reading; the wire normalizes ""→missing on both ns arms, and cdk
+  length-checks before hash-comparing). Verdicts and mechanisms were
+  as predicted; identities are the measurement, per house rule.
+- No probe bugs; no re-measures; no new divergences vs census/spec
+  (S97-A on cdk re-confirms the registered d6 fallthrough verbatim);
+  no registry change. No `divergences/` doc warranted.
+
+## Reproduce
+
+```bash
+/usr/bin/python3 tools/nut_support.py --host-network --keep-containers
+/usr/bin/python3 experiments/bid-escrow/s97_probe.py \
+  ns-0.20.3=<url> ns-0.21.0=<url> cdk-0.18.1=<url> cdk-0.18.2=<url> \
+  --jsonl out.jsonl        # URLs from research/mint-nut-support.json
+```
