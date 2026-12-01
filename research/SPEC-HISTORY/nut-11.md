@@ -2,7 +2,7 @@
 
 Status: `optional` · depends on: NUT-10, NUT-08
 History: 22 commits · first 2023-10-13 · last 2026-11-19
-Generated from cashubtc/NUTs @ 8f83a97 (2026-11-19) — `tools/spec_history.py`
+Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 

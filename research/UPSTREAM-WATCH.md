@@ -136,3 +136,17 @@ OK research/releases/cashu-ts-4.14.0.md: 47 commits, NUTs: NUT-10, NUT-11, NUT-1
 ```
 Read the digest, then the tracker cards it names.
 
+
+## Run 2026-12-01 04:47 UTC
+
+- CHANGE: NUTs 8f83a97450->47aa60c952 (4 commits, timelines regenerated)
+
+### NUTs spec moved
+
+```
+2026-11-30 47aa60c Merge pull request #497 from bonyohana/nut18-null-payload
+2026-11-30 641c1d8 Merge pull request #491 from pennyops/nut10-tag-format-note
+2026-11-27 ae3912b NUT-18: read a null payload id/memo as omitted
+2026-11-20 2363536 NUT-10: note that the tag examples show format only (NUT-11 rejects a key-only pubkeys tag)
+```
+
