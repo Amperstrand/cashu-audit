@@ -150,3 +150,15 @@ Read the digest, then the tracker cards it names.
 2026-11-20 2363536 NUT-10: note that the tag examples show format only (NUT-11 rejects a key-only pubkeys tag)
 ```
 
+
+## Run 2026-12-02 04:47 UTC
+
+- CHANGE: cashu-ts release(s) v5.0.0-rc.15, v4.14.1 (published 2026-12-01) — OK research/releases/cashu-ts-4.14.1.md: 2 commits, NUTs: none
+
+### cashu-ts v5.0.0-rc.15, v4.14.1
+
+```
+OK research/releases/cashu-ts-4.14.1.md: 2 commits, NUTs: none
+```
+Read the digest, then the tracker cards it names.
+
