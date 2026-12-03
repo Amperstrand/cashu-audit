@@ -162,3 +162,15 @@ OK research/releases/cashu-ts-4.14.1.md: 2 commits, NUTs: none
 ```
 Read the digest, then the tracker cards it names.
 
+
+## Run 2026-12-03 04:47 UTC
+
+- CHANGE: cdk release(s) v0.18.4 (published 2026-12-02) — OK research/releases/cdk-0.18.4.md: 18 commits, NUTs: NUT-02, NUT-10, NUT-11, NUT-14
+
+### cdk v0.18.4
+
+```
+OK research/releases/cdk-0.18.4.md: 18 commits, NUTs: NUT-02, NUT-10, NUT-11, NUT-14
+```
+Read the digest, then the tracker cards it names.
+
