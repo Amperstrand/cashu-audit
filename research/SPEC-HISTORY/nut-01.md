@@ -1,13 +1,14 @@
 # NUT-01: Mint public key exchange — spec change history
 
 Status: `mandatory`
-History: 13 commits · first 2023-01-27 · last 2026-11-19
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 14 commits · first 2023-01-27 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-11-19 | `75ce1c3e45` | NUT-01, NUT-02, NUT-08: accepted outputs are signed after keyset rotation; zero-value signatures MUST be omitted (#436) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-01-11 | `cc6d06f7d9` | NUT-01: include keyset metadata in /keys response (#325) |  |

@@ -1,13 +1,14 @@
 # NUT-08: Lightning fee return — spec change history
 
 Status: `optional` · depends on: NUT-05
-History: 21 commits · first 2023-03-09 · last 2026-11-19
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 22 commits · first 2023-03-09 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-11-19 | `75ce1c3e45` | NUT-01, NUT-02, NUT-08: accepted outputs are signed after keyset rotation; zero-value signatures MUST be omitted (#436) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-08-23 | `49a909ce4d` | NUT-08: require amount 0 on blank change outputs (#426) |  |

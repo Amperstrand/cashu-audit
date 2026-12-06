@@ -1,13 +1,14 @@
 # NUT-03: Swap tokens — spec change history
 
 Status: `mandatory`
-History: 13 commits · first 2023-01-27 · last 2026-10-20
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 14 commits · first 2023-01-27 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-09-15 | `8a2a2d238a` | NUT-03/05: state unit consistency normatively (#406) |  |
 | 2024-09-02 | `78ed24c9cc` | chore: run prettier on all files (#156) |  |

@@ -1,13 +1,14 @@
 # NUT-29: Batched Minting — spec change history
 
-Status: `optional` · depends on: NUT-04
-History: 13 commits · first 2026-03-09 · last 2026-10-20
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+Status: `optional` · depends on: NUT-04, NUT-20
+History: 14 commits · first 2026-03-09 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-09-15 | `8f244be801` | NUT-29: use valid curve points in the batch mint example (#405) |  |
 | 2026-07-27 | `e0a16f83d5` | test: use a uuid v7 quote id in the NUT-29 signature vector (#401) |  |

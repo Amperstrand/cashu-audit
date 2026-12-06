@@ -1,13 +1,14 @@
 # NUT-07: Token state check — spec change history
 
 Status: `optional`
-History: 17 commits · first 2023-03-09 · last 2026-10-20
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 18 commits · first 2023-03-09 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-09-09 | `38d243a114` | NUT-07: define UNSPENT as the absence of a pending or spent record (#424) |  |
 | 2024-11-15 | `95b276488f` | add missing NUT-06 settings (#191) |  |

@@ -1,13 +1,14 @@
 # NUT-22: Blind Authentication — spec change history
 
-Status: `optional` · depends on: NUT-21, NUT-12
-History: 6 commits · first 2025-01-29 · last 2026-10-20
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+Status: `optional` · depends on: NUT-21
+History: 7 commits · first 2025-01-29 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-03-21 | `e06fa23fef` | Specify NUT-22 authA serialization (#353) |  |
 | 2026-02-10 | `014ed931ea` | NUT-21 and NUT-22 matching rules (#334) |  |

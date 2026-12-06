@@ -1,13 +1,14 @@
 # NUT-04: Mint tokens — spec change history
 
 Status: `mandatory`
-History: 31 commits · first 2023-01-27 · last 2026-10-20
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 32 commits · first 2023-01-27 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-09-15 | `1f2cb81b26` | NUT-04: clarify expiry as a payment deadline (#427) |  |
 | 2026-07-21 | `734f60efdd` | NUT-04/05: custom payment methods (#382) |  |

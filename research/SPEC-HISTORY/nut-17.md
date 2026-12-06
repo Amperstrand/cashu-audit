@@ -1,13 +1,14 @@
 # NUT-17: WebSockets — spec change history
 
 Status: `optional` · depends on: NUT-07
-History: 7 commits · first 2024-06-26 · last 2026-10-20
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 8 commits · first 2024-06-26 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-06-07 | `7b99ff0da5` | Recommend UUID v7 for quote and websocket subscription IDs (#383) |  |
 | 2025-10-20 | `139864d32d` | NUT-17: add bolt12 subscription kinds to websockets (#298) |  |

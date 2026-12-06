@@ -1,13 +1,14 @@
 # NUT-25: BOLT12 — spec change history
 
 Status: `optional` · depends on: NUT-04, NUT-05, NUT-20
-History: 6 commits · first 2025-08-28 · last 2026-10-20
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 7 commits · first 2025-08-28 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-09-16 | `0cb5a089f0` | NUT-25: define the mint quote response amount |  |
 | 2026-07-03 | `52e8702771` | Align NUT-04 mint quote accounting with amount_paid /   amount_issued (#377) |  |

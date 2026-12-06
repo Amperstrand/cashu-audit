@@ -1,13 +1,14 @@
 # NUT-00: Notation, Utilization, and Terminology — spec change history
 
 Status: `mandatory`
-History: 31 commits · first 2023-01-27 · last 2026-10-23
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 32 commits · first 2023-01-27 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-23 | `1363de4132` | Merge pull request #402 from robwoodgate/nut28-htlc-example |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-02-16 | `58f2d24480` | Nut00 conventions (#322) |  |

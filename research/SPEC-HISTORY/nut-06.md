@@ -1,13 +1,14 @@
 # NUT-06: Mint information — spec change history
 
 Status: `mandatory`
-History: 18 commits · first 2023-01-27 · last 2026-08-15
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 19 commits · first 2023-01-27 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-08-15 | `a845dfc998` | NUT-06: advertise the mint's maximum request array length (#425) |  |
 | 2025-03-06 | `fb2ad98431` | NUT06:  Add Mint TOS to mint info (#205) |  |
 | 2024-11-06 | `96891acff7` | NUT-06: add urls field (#175) |  |

@@ -174,3 +174,22 @@ OK research/releases/cdk-0.18.4.md: 18 commits, NUTs: NUT-02, NUT-10, NUT-11, NU
 ```
 Read the digest, then the tracker cards it names.
 
+
+## Run 2026-12-06 04:47 UTC
+
+- CHANGE: NUTs 47aa60c952->91c7cde16c (1 commits, timelines regenerated)
+- CHANGE: cdk release(s) v0.18.5 (published 2026-12-05) — OK research/releases/cdk-0.18.5.md: 7 commits, NUTs: none
+
+### NUTs spec moved
+
+```
+2026-12-05 91c7cde Keysets v3: BLS12-381 signatures and nutroot secrets (#443)
+```
+
+### cdk v0.18.5
+
+```
+OK research/releases/cdk-0.18.5.md: 7 commits, NUTs: none
+```
+Read the digest, then the tracker cards it names.
+

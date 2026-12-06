@@ -1,13 +1,14 @@
 # NUT-18: Payment Requests — spec change history
 
 Status: `optional`
-History: 11 commits · first 2024-10-18 · last 2026-11-27
-Generated from cashubtc/NUTs @ 47aa60c (2026-11-30) — `tools/spec_history.py`
+History: 12 commits · first 2024-10-18 · last 2026-12-05
+Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-11-27 | `ae3912bacb` | NUT-18: read a null payload id/memo as omitted |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-07-21 | `df1ca22e77` | NUT-18: Payment request consolidation (and extra fees for non-preferred mints) (#381) |  |
