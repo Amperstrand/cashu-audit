@@ -1,0 +1,792 @@
+{
+ "ts": "20261207-060654",
+ "arms": [
+  {
+   "name": "cdk-latest",
+   "family": "cdk",
+   "image": "cashubtc/mintd:latest",
+   "git": null,
+   "url": "http://127.0.0.1:56295",
+   "identity": "cdk-mintd/0.18.5"
+  },
+  {
+   "name": "nutshell-latest",
+   "family": "nutshell",
+   "image": "cashubtc/nutshell:latest",
+   "git": null,
+   "url": "http://127.0.0.1:54077",
+   "identity": "Nutshell/0.22.1"
+  },
+  {
+   "name": "cdk-0.18.0",
+   "family": "cdk",
+   "image": "cashubtc/mintd:0.18.0",
+   "git": null,
+   "url": "http://127.0.0.1:42521",
+   "identity": "cdk-mintd/0.18.0"
+  },
+  {
+   "name": "cdk-0.18.3",
+   "family": "cdk",
+   "image": "cashubtc/mintd:0.18.3",
+   "git": null,
+   "url": "http://127.0.0.1:40737",
+   "identity": "cdk-mintd/0.18.3"
+  },
+  {
+   "name": "nutshell-0.20.3",
+   "family": "nutshell",
+   "image": "cashubtc/nutshell:0.20.3",
+   "git": null,
+   "url": "http://127.0.0.1:59565",
+   "identity": "Nutshell/0.20.3"
+  }
+ ],
+ "probe_results": {
+  "cdk-latest": {
+   "identity": "cdk-mintd/0.18.5",
+   "url": "http://127.0.0.1:56295",
+   "cells": {
+    "ctrl_p2pk_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '02e65760b927d25be74c0482e4aee8982b492c0056fb76b5cc5c5bf96449d48318', 'dleq': {'e': 'a9c"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "ctrl_htlc_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '035bd022a1a1bb3ab489af1d16d6cbf0a66f9b771def30c3934816dc267bebe2e5', 'dleq': {'e': 'd9d"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d1_unknown_kind_no_witness": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '02839398e4d67e245865adb84e8623f94d9658ad15e250b0846c5589b861634c29', 'dleq': {'e': '5a4"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d1b_malformed_pubkey_lock_voiding": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'P2PK spend conditions are not met'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d2_duplicate_tags_first_wins": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'Witness is not a p2pk witness'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d3_nsigs_exceeds_pubkeys_refund": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '02b7d2420bf8bbd947123aad716002cc1beffcf170764438f325e0570ee213835a', 'dleq': {'e': '65e"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d4_empty_pubkeys_tag": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '020316bcff60992b03d199863851d4416d1dd4dfecb73480a957d4e1476335313f', 'dleq': {'e': '06e"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d5_htlc_uppercase_hash": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '02001b6548d8f370b160609778c87b9c3ed16bb6acc35bf70529c38501194d0ab3', 'dleq': {'e': '45b"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6_htlc_refund_sigs_only_witness": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '033c9781b37769bbe98f83075936fbcfe61b420daab928cdcf02a5c8c80e638a3f', 'dleq': {'e': 'bdc"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6b_htlc_refund_preimage_null": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '026d1137b000b5a78e60ea61e608c9d0747e6376919356224707afcd07b95d7dd5', 'dleq': {'e': '095"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6c_htlc_refund_dummy_preimage": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01077706b86511fd87dd43f4ab39ba7a9f7dba20884f05be48e84139fa0df9c90a', 'C_': '02ce3251d5bc97cba2180109d255f45b2f0255dc297bf4d281aacabdcdacc53365', 'dleq': {'e': '5e1"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d7_duplicate_signature": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'P2PK spend conditions are not met'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d8_witness_on_plain_secret": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'Witness is not a p2pk witness'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    }
+   }
+  },
+  "nutshell-latest": {
+   "identity": "Nutshell/0.22.1",
+   "url": "http://127.0.0.1:54077",
+   "cells": {
+    "ctrl_p2pk_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '01173e88639c2da4513e11d15d17088b0221f2afe3869dea394acd296a07b5cea1', 'amount': 2, 'C_': '02db112715f9fadb293b805b3305829934e019387faebb046bf70d55e91f8c2c98', 'dleq': {'e': '7b6"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "ctrl_htlc_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '01173e88639c2da4513e11d15d17088b0221f2afe3869dea394acd296a07b5cea1', 'amount': 2, 'C_': '02299ccc8a33fa0746addb23dd05dfd98ac35ee2f049c32cd8d32c86a623cab806', 'dleq': {'e': '4b8"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d1_unknown_kind_no_witness": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'unsupported NUT-10 secret kind: MBS', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d1b_malformed_pubkey_lock_voiding": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'malformed NUT-10 secret: invalid compressed public key.', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d2_duplicate_tags_first_wins": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'malformed NUT-10 secret: duplicate n_sigs tag.', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d3_nsigs_exceeds_pubkeys_refund": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'malformed NUT-10 secret: n_sigs exceeds available pubkeys.', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d4_empty_pubkeys_tag": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'malformed NUT-10 secret: invalid pubkeys tag.', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d5_htlc_uppercase_hash": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'malformed NUT-10 secret: invalid HTLC hash.', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d6_htlc_refund_sigs_only_witness": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '01173e88639c2da4513e11d15d17088b0221f2afe3869dea394acd296a07b5cea1', 'amount': 2, 'C_': '039a4e501505ba565840e9e324165384454bd990f3c2f688c3e17a27c8c11f81b8', 'dleq': {'e': 'd64"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6b_htlc_refund_preimage_null": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '01173e88639c2da4513e11d15d17088b0221f2afe3869dea394acd296a07b5cea1', 'amount': 2, 'C_': '03255ceec77f3892129f57c9cf588fb7dc698592bf570c066b8f5d9220d7f6f11d', 'dleq': {'e': 'e5d"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6c_htlc_refund_dummy_preimage": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '01173e88639c2da4513e11d15d17088b0221f2afe3869dea394acd296a07b5cea1', 'amount': 2, 'C_': '038574e1ab329011cf4c11d4fe8b0fcf14462f20392bbf2e03b97fcc2370819521', 'dleq': {'e': 'bf7"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d7_duplicate_signature": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '01173e88639c2da4513e11d15d17088b0221f2afe3869dea394acd296a07b5cea1', 'amount': 2, 'C_': '03b39c4184ca92f76d91a6529ddfd3e53b024e7816065751aae9f53de9dc7a4fd6', 'dleq': {'e': '600"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d8_witness_on_plain_secret": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '01173e88639c2da4513e11d15d17088b0221f2afe3869dea394acd296a07b5cea1', 'amount': 2, 'C_': '02698ad011967af6a028c6ff3dff0956d7258e414c9cc5cb6319d1b606926819aa', 'dleq': {'e': '6de"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    }
+   }
+  },
+  "cdk-0.18.0": {
+   "identity": "cdk-mintd/0.18.0",
+   "url": "http://127.0.0.1:42521",
+   "cells": {
+    "ctrl_p2pk_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01984cb3519e0bab103f073f21f2096255c45384e4c6cd49bb0864017a3eae044a', 'C_': '03bb5694e405a1db0feaf560e8aff9d0e1c6b96c7e9b3b0d8ccc42ced3c9b9e6b0', 'dleq': {'e': 'dbb"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "ctrl_htlc_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01984cb3519e0bab103f073f21f2096255c45384e4c6cd49bb0864017a3eae044a', 'C_': '0263ccd009c70595e1a1158a2214ac980378d9089371b7a3a7169363c700140381', 'dleq': {'e': '75b"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d1_unknown_kind_no_witness": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01984cb3519e0bab103f073f21f2096255c45384e4c6cd49bb0864017a3eae044a', 'C_': '0315e8a163f19ef3c24afa3b4526ef6f549732055028d0552a4a421d800d4f06d0', 'dleq': {'e': '406"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d1b_malformed_pubkey_lock_voiding": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'P2PK spend conditions are not met'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d2_duplicate_tags_first_wins": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01984cb3519e0bab103f073f21f2096255c45384e4c6cd49bb0864017a3eae044a', 'C_': '03282bd1e3224bde92884fe58eb2482a50639b8f24aa6f44441d0d75fd9b8e1793', 'dleq': {'e': '911"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d3_nsigs_exceeds_pubkeys_refund": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01984cb3519e0bab103f073f21f2096255c45384e4c6cd49bb0864017a3eae044a', 'C_': '02438ad286a9df1e68ea16770fb29253f49b16c3c2e85c1809f8dae7bd683a7717', 'dleq': {'e': 'aa8"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d4_empty_pubkeys_tag": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01984cb3519e0bab103f073f21f2096255c45384e4c6cd49bb0864017a3eae044a', 'C_': '024e8226ef90de8918b43e8802aa8a9a38fa3163d7e62fc5d360756cd0317a02b1', 'dleq': {'e': '40d"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d5_htlc_uppercase_hash": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01984cb3519e0bab103f073f21f2096255c45384e4c6cd49bb0864017a3eae044a', 'C_': '030f7e3678e2248e1d638feb82f8c14fceb32abed78b65f3ac620d0ea36330353c', 'dleq': {'e': '23b"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6_htlc_refund_sigs_only_witness": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 50000, 'detail': 'Secret is not a HTLC secret'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d6b_htlc_refund_preimage_null": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 50000, 'detail': 'Secret is not a HTLC secret'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d6c_htlc_refund_dummy_preimage": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '01984cb3519e0bab103f073f21f2096255c45384e4c6cd49bb0864017a3eae044a', 'C_': '032b435fda6bb48efbb80fc74176e4aadfbd53a083e99d8107b9ed21e7d9f531e9', 'dleq': {'e': 'a32"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d7_duplicate_signature": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'P2PK spend conditions are not met'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d8_witness_on_plain_secret": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'Witness is not a p2pk witness'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    }
+   }
+  },
+  "cdk-0.18.3": {
+   "identity": "cdk-mintd/0.18.3",
+   "url": "http://127.0.0.1:40737",
+   "cells": {
+    "ctrl_p2pk_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '0108ed48b3b1ed31e52e7ba88d40997a9f85916d1454621848ca39e565ef42a30c', 'C_': '02a5611818b6fb5a99f7de8cc82ddb4e41ed81e4f954618c7b0faa4935e2255fa7', 'dleq': {'e': 'cb9"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "ctrl_htlc_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '0108ed48b3b1ed31e52e7ba88d40997a9f85916d1454621848ca39e565ef42a30c', 'C_': '037e0cb3a94cf2d058e27b159aab5deb729d893868e04cdca3f0f38fcac11b6fbe', 'dleq': {'e': '70b"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d1_unknown_kind_no_witness": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '0108ed48b3b1ed31e52e7ba88d40997a9f85916d1454621848ca39e565ef42a30c', 'C_': '038577a5f891eb931b1c0dcced07e7cd0837ab8a4b403b7a11d85764baafc8bf0e', 'dleq': {'e': '513"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d1b_malformed_pubkey_lock_voiding": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'P2PK spend conditions are not met'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d2_duplicate_tags_first_wins": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '0108ed48b3b1ed31e52e7ba88d40997a9f85916d1454621848ca39e565ef42a30c', 'C_': '023f42855c900dc0610bae4333519dcdae02d1f49cb54e212675cbad76e6f52c17', 'dleq': {'e': '3ef"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d3_nsigs_exceeds_pubkeys_refund": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '0108ed48b3b1ed31e52e7ba88d40997a9f85916d1454621848ca39e565ef42a30c', 'C_': '0353ccb4c0f83f7aa1ce89ad195d9a3f2642135f397b6b0343404a03c5f8504800', 'dleq': {'e': '1bf"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d4_empty_pubkeys_tag": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '0108ed48b3b1ed31e52e7ba88d40997a9f85916d1454621848ca39e565ef42a30c', 'C_': '024baa99a8eea878a7074ac42cd0d5ad1dcf3986fb055844cea4c2f226de0a5264', 'dleq': {'e': '125"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d5_htlc_uppercase_hash": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '0108ed48b3b1ed31e52e7ba88d40997a9f85916d1454621848ca39e565ef42a30c', 'C_': '03227b226fc3b235846600951a37642fa1f4d95b56c0ddc3af53dda8b630423a32', 'dleq': {'e': '18b"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6_htlc_refund_sigs_only_witness": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 50000, 'detail': 'Secret is not a HTLC secret'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d6b_htlc_refund_preimage_null": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 50000, 'detail': 'Secret is not a HTLC secret'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d6c_htlc_refund_dummy_preimage": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'amount': 8, 'id': '0108ed48b3b1ed31e52e7ba88d40997a9f85916d1454621848ca39e565ef42a30c', 'C_': '035b1eea8dd495de000bf28e666ce3538130f21942f292b9e58477d49c0c5f1726', 'dleq': {'e': '38c"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d7_duplicate_signature": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'P2PK spend conditions are not met'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d8_witness_on_plain_secret": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'code': 20008, 'detail': 'Witness is not a p2pk witness'}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    }
+   }
+  },
+  "nutshell-0.20.3": {
+   "identity": "Nutshell/0.20.3",
+   "url": "http://127.0.0.1:59565",
+   "cells": {
+    "ctrl_p2pk_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '017a0acb1dc21acd3655afda7a730c36f95619f4e8cecd2072b27b50b3c8d4bb89', 'amount': 2, 'C_': '02d8fe62540278908bb6ed755cd2445e19c412246088f77a511664ebdee7b631da', 'dleq': {'e': '22e"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "ctrl_htlc_canonical": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '017a0acb1dc21acd3655afda7a730c36f95619f4e8cecd2072b27b50b3c8d4bb89', 'amount': 2, 'C_': '02b8c48f8aab1e3cc2a0511642c92e716c5627eac1ce5fef5ad50a34c23849adc8', 'dleq': {'e': '89e"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d1_unknown_kind_no_witness": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': \"'MBS' is not a valid SecretKind\", 'code': 0}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d1b_malformed_pubkey_lock_voiding": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'Witness is missing for p2pk signature', 'code': 0}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d2_duplicate_tags_first_wins": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '017a0acb1dc21acd3655afda7a730c36f95619f4e8cecd2072b27b50b3c8d4bb89', 'amount': 2, 'C_': '030dc917441357ae346b33528a4a6089cfcac0635f16c43458ca1d0c99b925b5a0', 'dleq': {'e': 'dee"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d3_nsigs_exceeds_pubkeys_refund": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '017a0acb1dc21acd3655afda7a730c36f95619f4e8cecd2072b27b50b3c8d4bb89', 'amount': 2, 'C_': '02430b29cc2efa7e92159bef85c2bd49447ea67727e4fbf30900b178453c849a15', 'dleq': {'e': '276"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d4_empty_pubkeys_tag": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '017a0acb1dc21acd3655afda7a730c36f95619f4e8cecd2072b27b50b3c8d4bb89', 'amount': 2, 'C_': '039a50d2a7d15a364d9c5331c6b69e33164dccdad834d408085bc94e477865c9f6', 'dleq': {'e': '2fb"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d5_htlc_uppercase_hash": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '017a0acb1dc21acd3655afda7a730c36f95619f4e8cecd2072b27b50b3c8d4bb89', 'amount': 2, 'C_': '03ea2bc4c7d7c9cb34fea48e17e0e00f4240f1c9393a3e3c4c52dbab118f6c8454', 'dleq': {'e': '1bb"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6_htlc_refund_sigs_only_witness": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '017a0acb1dc21acd3655afda7a730c36f95619f4e8cecd2072b27b50b3c8d4bb89', 'amount': 2, 'C_': '034cc2f1c643a1d3413d1899940c3e6baabaea9ba67c4dc7758e029115257f7e0f', 'dleq': {'e': '58b"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6b_htlc_refund_preimage_null": {
+     "runs": [
+      {
+       "verdict": "ACCEPT",
+       "code": 200,
+       "detail": "{'signatures': [{'id': '017a0acb1dc21acd3655afda7a730c36f95619f4e8cecd2072b27b50b3c8d4bb89', 'amount': 2, 'C_': '03ebc16b07778a0444daabecca1b90821c3d7d22bf903ca0852991bfff87eab302', 'dleq': {'e': 'd3a"
+      }
+     ],
+     "verdict": "ACCEPT",
+     "stable": true
+    },
+    "d6c_htlc_refund_dummy_preimage": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'HTLC preimage does not match.', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d7_duplicate_signature": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'signatures must be unique.', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    },
+    "d8_witness_on_plain_secret": {
+     "runs": [
+      {
+       "verdict": "REJECT",
+       "code": 400,
+       "detail": "{'detail': 'witness data not allowed without a spending condition.', 'code': 11000}"
+      }
+     ],
+     "verdict": "REJECT",
+     "stable": true
+    }
+   }
+  }
+ }
+}
