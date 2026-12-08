@@ -1,13 +1,14 @@
 # NUT-20: Signature on Mint Quote — spec change history
 
 Status: `mandatory` · depends on: NUT-04
-History: 15 commits · first 2024-12-25 · last 2026-12-05
-Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
+History: 16 commits · first 2024-12-25 · last 2026-12-05
+Generated from cashubtc/NUTs @ cf7c220 (2026-12-07) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `4f81679cb1` | NUT-13/20: HMAC derivation for quote lock keys |  |
 | 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-07-07 | `e6e953658c` | format: remove inline comments, they are in where section |  |

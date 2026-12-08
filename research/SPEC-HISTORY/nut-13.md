@@ -1,13 +1,14 @@
 # NUT-13: Deterministic Secrets — spec change history
 
 Status: `optional` · depends on: NUT-09
-History: 14 commits · first 2024-03-22 · last 2026-12-05
-Generated from cashubtc/NUTs @ 91c7cde (2026-12-05) — `tools/spec_history.py`
+History: 15 commits · first 2024-03-22 · last 2026-12-05
+Generated from cashubtc/NUTs @ cf7c220 (2026-12-07) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-05 | `4f81679cb1` | NUT-13/20: HMAC derivation for quote lock keys |  |
 | 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-10-20 | `48b6fc26ff` | Editorial pass: broken anchors, invalid JSON, and names no NUT defines (#454) |  |
 | 2026-07-30 | `80132b58df` | Update 13.md |  |

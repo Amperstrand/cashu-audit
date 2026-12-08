@@ -193,3 +193,25 @@ OK research/releases/cdk-0.18.5.md: 7 commits, NUTs: none
 ```
 Read the digest, then the tracker cards it names.
 
+
+## Run 2026-12-08 04:47 UTC
+
+- CHANGE: NUTs 91c7cde16c->cf7c2203e8 (4 commits, timelines regenerated)
+- CHANGE: cdk release(s) v0.18.6 (published 2026-12-07) — OK research/releases/cdk-0.18.6.md: 2 commits, NUTs: none
+
+### NUTs spec moved
+
+```
+2026-12-07 cf7c220 Merge pull request #495 from cashubtc/quote-lock-derivation
+2026-12-07 5293026 Merge pull request #500 from cashubtc/nut26-tlv-repeat
+2026-12-05 4f81679 NUT-13/20: HMAC derivation for quote lock keys
+2026-11-27 e60edf8 NUT-26: a non-repeatable TLV tag occurs at most once
+```
+
+### cdk v0.18.6
+
+```
+OK research/releases/cdk-0.18.6.md: 2 commits, NUTs: none
+```
+Read the digest, then the tracker cards it names.
+

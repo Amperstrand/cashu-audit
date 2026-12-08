@@ -1,6 +1,6 @@
 # SPEC-HISTORY INDEX — cashubtc/NUTs change timeline summary
 
-Generated from cashubtc/NUTs @ `91c7cde` (2026-12-05) by `tools/spec_history.py --refresh`.
+Generated from cashubtc/NUTs @ `cf7c220` (2026-12-07) by `tools/spec_history.py --refresh`.
 Per-NUT timelines in `nut-NN.md`. Dates are commit dates, not PR-open dates.
 
 | NUT | Title | Status | First commit | Last changed | Commits |
@@ -16,22 +16,22 @@ Per-NUT timelines in `nut-NN.md`. Dates are commit dates, not PR-open dates.
 | NUT-08 | NUT-08: Lightning fee return | `optional` | 2023-03-09 | 2026-12-05 | 22 |
 | NUT-09 | NUT-09: Restore signatures | `optional` | 2023-04-05 | 2026-12-05 | 14 |
 | NUT-10 | NUT-10: Spending conditions | `optional` | 2023-10-13 | 2026-12-05 | 15 |
-| NUT-13 | NUT-13: Deterministic Secrets | `optional` | 2024-03-22 | 2026-12-05 | 14 |
+| NUT-13 | NUT-13: Deterministic Secrets | `optional` | 2024-03-22 | 2026-12-05 | 15 |
 | NUT-15 | NUT-15: Partial multi-path payments | `optional` | 2024-04-24 | 2026-10-20 | 11 |
 | NUT-16 | NUT-16: Animated QR codes | `optional` | 2024-05-23 | 2026-10-20 | 3 |
 | NUT-17 | NUT-17: WebSockets | `optional` | 2024-06-26 | 2026-12-05 | 8 |
 | NUT-18 | NUT-18: Payment Requests | `optional` | 2024-10-18 | 2026-12-05 | 12 |
 | NUT-19 | NUT-19: Cached Responses | `optional` | 2024-12-03 | 2026-10-20 | 3 |
-| NUT-20 | NUT-20: Signature on Mint Quote | `mandatory` | 2024-12-25 | 2026-12-05 | 15 |
+| NUT-20 | NUT-20: Signature on Mint Quote | `mandatory` | 2024-12-25 | 2026-12-05 | 16 |
 | NUT-21 | NUT-21: Clear Authentication | `optional` | 2025-01-29 | 2026-10-20 | 3 |
 | NUT-22 | NUT-22: Blind Authentication | `optional` | 2025-01-29 | 2026-12-05 | 7 |
 | NUT-23 | NUT-23: BOLT11 | `optional` | 2025-06-01 | 2026-12-05 | 7 |
 | NUT-24 | NUT-24: HTTP 402 Payment Required | `optional` | 2025-06-26 | 2026-12-05 | 6 |
 | NUT-25 | NUT-25: BOLT12 | `optional` | 2025-08-28 | 2026-12-05 | 7 |
-| NUT-26 | NUT-26: Payment Request Bech32m Encoding | `optional` | 2026-01-11 | 2026-12-05 | 6 |
+| NUT-26 | NUT-26: Payment Request Bech32m Encoding | `optional` | 2026-01-11 | 2026-12-05 | 7 |
 | NUT-27 | NUT-27: Nostr Mint Backup | `optional` | 2026-01-11 | 2026-12-05 | 4 |
 | NUT-28 | NUT-28: Pay-to-Blinded-Key (P2BK) | `optional` | 2026-02-16 | 2026-12-05 | 4 |
 | NUT-29 | NUT-29: Batched Minting | `optional` | 2026-03-09 | 2026-12-05 | 14 |
 | NUT-30 | NUT-30: Payment Method: Onchain | `optional` | 2026-05-20 | 2026-12-05 | 7 |
 
-Total: 28 NUTs, 360 tracked commits.
+Total: 28 NUTs, 363 tracked commits.
