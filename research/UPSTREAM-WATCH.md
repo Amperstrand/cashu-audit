@@ -215,3 +215,15 @@ OK research/releases/cdk-0.18.6.md: 2 commits, NUTs: none
 ```
 Read the digest, then the tracker cards it names.
 
+
+## Run 2026-12-09 04:47 UTC
+
+- CHANGE: cdk release(s) v0.18.7 (published 2026-12-08) — OK research/releases/cdk-0.18.7.md: 2 commits, NUTs: none
+
+### cdk v0.18.7
+
+```
+OK research/releases/cdk-0.18.7.md: 2 commits, NUTs: none
+```
+Read the digest, then the tracker cards it names.
+
