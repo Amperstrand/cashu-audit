@@ -1,13 +1,14 @@
 # NUT-10: Spending conditions — spec change history
 
 Status: `optional`
-History: 15 commits · first 2023-10-13 · last 2026-12-05
-Generated from cashubtc/NUTs @ cf7c220 (2026-12-07) — `tools/spec_history.py`
+History: 16 commits · first 2023-10-13 · last 2026-12-09
+Generated from cashubtc/NUTs @ be719fb (2026-12-09) — `tools/spec_history.py`
 
 Newest first. Rename rows mark spec-file renames tracked by `--follow`.
 
 | Date | Commit | Subject | Rename |
 |---|---|---|---|
+| 2026-12-09 | `be719fba0d` | NUT-10: script-path signatures in leaf key order (#503) |  |
 | 2026-12-05 | `91c7cde16c` | Keysets v3: BLS12-381 signatures and nutroot secrets (#443) |  |
 | 2026-11-20 | `236353699f` | NUT-10: note that the tag examples show format only (NUT-11 rejects a key-only pubkeys tag) |  |
 | 2026-11-19 | `67b82e1b59` | NUT-11, NUT-14: a key-only spending condition tag is malformed (#474) |  |

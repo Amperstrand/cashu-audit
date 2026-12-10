@@ -227,3 +227,14 @@ OK research/releases/cdk-0.18.7.md: 2 commits, NUTs: none
 ```
 Read the digest, then the tracker cards it names.
 
+
+## Run 2026-12-10 04:47 UTC
+
+- CHANGE: NUTs cf7c2203e8->be719fba0d (1 commits, timelines regenerated)
+
+### NUTs spec moved
+
+```
+2026-12-09 be719fb NUT-10: script-path signatures in leaf key order (#503)
+```
+

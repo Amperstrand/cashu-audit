@@ -1,6 +1,6 @@
 # SPEC-HISTORY INDEX — cashubtc/NUTs change timeline summary
 
-Generated from cashubtc/NUTs @ `cf7c220` (2026-12-07) by `tools/spec_history.py --refresh`.
+Generated from cashubtc/NUTs @ `be719fb` (2026-12-09) by `tools/spec_history.py --refresh`.
 Per-NUT timelines in `nut-NN.md`. Dates are commit dates, not PR-open dates.
 
 | NUT | Title | Status | First commit | Last changed | Commits |
@@ -15,7 +15,7 @@ Per-NUT timelines in `nut-NN.md`. Dates are commit dates, not PR-open dates.
 | NUT-07 | NUT-07: Token state check | `optional` | 2023-03-09 | 2026-12-05 | 18 |
 | NUT-08 | NUT-08: Lightning fee return | `optional` | 2023-03-09 | 2026-12-05 | 22 |
 | NUT-09 | NUT-09: Restore signatures | `optional` | 2023-04-05 | 2026-12-05 | 14 |
-| NUT-10 | NUT-10: Spending conditions | `optional` | 2023-10-13 | 2026-12-05 | 15 |
+| NUT-10 | NUT-10: Spending conditions | `optional` | 2023-10-13 | 2026-12-09 | 16 |
 | NUT-13 | NUT-13: Deterministic Secrets | `optional` | 2024-03-22 | 2026-12-05 | 15 |
 | NUT-15 | NUT-15: Partial multi-path payments | `optional` | 2024-04-24 | 2026-10-20 | 11 |
 | NUT-16 | NUT-16: Animated QR codes | `optional` | 2024-05-23 | 2026-10-20 | 3 |
@@ -34,4 +34,4 @@ Per-NUT timelines in `nut-NN.md`. Dates are commit dates, not PR-open dates.
 | NUT-29 | NUT-29: Batched Minting | `optional` | 2026-03-09 | 2026-12-05 | 14 |
 | NUT-30 | NUT-30: Payment Method: Onchain | `optional` | 2026-05-20 | 2026-12-05 | 7 |
 
-Total: 28 NUTs, 363 tracked commits.
+Total: 28 NUTs, 364 tracked commits.
