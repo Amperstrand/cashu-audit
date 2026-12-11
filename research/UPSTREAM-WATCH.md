@@ -238,3 +238,15 @@ Read the digest, then the tracker cards it names.
 2026-12-09 be719fb NUT-10: script-path signatures in leaf key order (#503)
 ```
 
+
+## Run 2026-12-11 04:47 UTC
+
+- CHANGE: cdk release(s) v0.18.8 (published 2026-12-11) — OK research/releases/cdk-0.18.8.md: 6 commits, NUTs: none
+
+### cdk v0.18.8
+
+```
+OK research/releases/cdk-0.18.8.md: 6 commits, NUTs: none
+```
+Read the digest, then the tracker cards it names.
+
